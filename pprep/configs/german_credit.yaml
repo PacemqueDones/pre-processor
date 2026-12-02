@@ -1,0 +1,57 @@
+dataset: german_credit
+
+target: "20"
+sensitive: ["8"]
+remove_sensitive_from_X: false
+
+cleaning:
+  strip_strings: true
+  missing_values: []
+  drop_columns: []
+  drop_missing_rows: true
+
+feature_engineering: []
+
+mappings:
+  target:
+    1: 1
+    2: 0
+
+  sensitive:
+    "8":
+      A91: 1
+      A92: 0
+      A93: 1
+      A94: 1
+      A95: 0
+
+  features: {}
+
+features:
+  scale:
+    - "1"
+    - "4"
+    - "7"
+    - "10"
+    - "12"
+    - "15"
+    - "17"
+
+  one_hot:
+    - "0"
+    - "2"
+    - "3"
+    - "5"
+    - "6"
+    - "9"
+    - "11"
+    - "13"
+    - "14"
+    - "16"
+    - "18"
+    - "19"
+
+folds:
+  n_splits: 5
+  validation_size: 0.20
+  random_state: 31

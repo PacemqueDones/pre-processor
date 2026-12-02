@@ -1,0 +1,55 @@
+dataset: adult
+
+target: income
+sensitive: [sex, race]
+remove_sensitive_from_X: false
+
+cleaning:
+  strip_strings: true
+  missing_values: ["?"]
+  drop_columns: [education]
+  drop_missing_rows: true
+
+feature_engineering: []
+
+mappings:
+  target:
+    "<=50K": 0
+    "<=50K.": 0
+    ">50K": 1
+    ">50K.": 1
+
+  sensitive:
+    sex:
+      Female: 0
+      Male: 1
+
+    race:
+      White: 0
+      Black: 1
+      Asian-Pac-Islander: 2
+      Amer-Indian-Eskimo: 3
+      Other: 4
+
+  features: {}
+
+features:
+  scale:
+    - age
+    - fnlwgt
+    - education-num
+    - capital-gain
+    - capital-loss
+    - hours-per-week
+
+  one_hot:
+    - workclass
+    - marital-status
+    - occupation
+    - relationship
+    - native-country
+
+folds:
+  n_splits: 5
+  validation_size: 0.20
+  random_state: 31

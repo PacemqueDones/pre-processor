@@ -1,0 +1,37 @@
+dataset: heart_failure
+
+target: Event
+sensitive: [Gender]
+remove_sensitive_from_X: false
+
+cleaning:
+  strip_strings: true
+  missing_values: []
+  drop_columns: []
+  drop_missing_rows: true
+
+feature_engineering: []
+
+mappings:
+  # Event e Gender já devem estar numéricos no CSV.
+  target: null
+  sensitive: {}
+  features: {}
+
+features:
+  scale:
+    - TIME
+    - Age
+    - Ejection.Fraction
+    - Sodium
+    - Creatinine
+    - Pletelets
+    - CPK
+
+  # As demais features numéricas passam sem transformação.
+  one_hot: []
+
+folds:
+  n_splits: 5
+  validation_size: 0.20
+  random_state: 31

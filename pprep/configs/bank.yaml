@@ -1,0 +1,54 @@
+dataset: bank
+
+target: y
+sensitive: [marital]
+remove_sensitive_from_X: false
+
+cleaning:
+  strip_strings: true
+  missing_values: []
+  drop_columns: [pdays]
+  drop_missing_rows: true
+
+feature_engineering:
+  - new_column: previously_contacted
+    source: pdays
+    operation: not_equal
+    value: -1
+
+mappings:
+  target:
+    "no": 0
+    "yes": 1
+
+  sensitive:
+    marital:
+      married: 1
+      single: 0
+      divorced: 0
+
+  features: {}
+
+features:
+  scale:
+    - age
+    - balance
+    - day
+    - duration
+    - campaign
+    - previous
+
+  one_hot:
+    - job
+    - education
+    - default
+    - housing
+    - loan
+    - contact
+    - month
+    - poutcome
+
+folds:
+  n_splits: 5
+  validation_size: 0.20
+  random_state: 31

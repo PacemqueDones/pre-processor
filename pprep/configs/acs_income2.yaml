@@ -1,0 +1,42 @@
+dataset: acs_income2
+
+target: target
+sensitive: [SEX]
+remove_sensitive_from_X: false
+
+cleaning:
+  strip_strings: false
+  missing_values: []
+  drop_columns: []
+  drop_missing_rows: true
+
+feature_engineering: []
+
+mappings:
+  target: {}
+
+  sensitive:
+    SEX:
+      1: 0
+      2: 1
+
+  features: {}
+
+features:
+  scale:
+    - AGEP
+    - WKHP
+
+  one_hot:
+    - COW
+    - SCHL
+    - MAR
+    - OCCP
+    - POBP
+    - RELP
+    - RAC1P
+
+folds:
+  n_splits: 5
+  validation_size: 0.20
+  random_state: 31

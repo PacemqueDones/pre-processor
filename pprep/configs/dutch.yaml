@@ -1,0 +1,48 @@
+dataset: dutch
+
+target: occupation
+sensitive: [sex]
+remove_sensitive_from_X: false
+
+cleaning:
+  strip_strings: true
+  missing_values: ["?", "NA", ""]
+  drop_columns: []
+  drop_missing_rows: true
+
+feature_engineering: []
+
+mappings:
+  target:
+    0: 0
+    1: 1
+
+  sensitive:
+    sex:
+      female: 0
+      male: 1
+      0: 0
+      1: 1
+
+  features: {}
+
+features:
+  # age e outras colunas numéricas permanecem sem padronização.
+  scale: [] 
+
+  one_hot:
+    - age
+    - household_position
+    - household_size
+    - prev_residence_place
+    - citizenship
+    - country_birth
+    - edu_level
+    - economic_status
+    - cur_eco_activity
+    - marital_status
+
+folds:
+  n_splits: 5
+  validation_size: 0.20
+  random_state: 31
